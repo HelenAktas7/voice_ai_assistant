@@ -1,8 +1,4 @@
 groq
 edge-tts
-sounddevice
-numpy
-pygame
 python-dotenv
-rich
 streamlit

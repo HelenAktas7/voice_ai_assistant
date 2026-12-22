@@ -6,7 +6,6 @@ import time
 os.environ["PYGAME_HIDE_SUPPORT_PROMPT"] = "1"
 
 import edge_tts
-import pygame
 
 
 FALLBACK_VOICES = {
@@ -25,9 +24,13 @@ class TextToSpeech:
         self.voice = voice or os.getenv("TTS_VOICE", "tr-TR-AhmetNeural")
         self.rate = rate
         self._mixer_ready = False
+        self._pygame = None
 
     def _ensure_mixer(self) -> None:
         if not self._mixer_ready:
+            import pygame
+
+            self._pygame = pygame
             pygame.mixer.init()
             self._mixer_ready = True
 
@@ -44,10 +47,7 @@ class TextToSpeech:
         return b"".join(chunks)
 
     def synthesize_bytes(self, text: str, retries: int = 3) -> tuple[bytes, float]:
-        """
-        Web arayüzü için metni bellekte MP3 baytlarına çevirir.
-        Sunucu anlık koparsa (1006) otomatik tekrar dener ve yedek sese geçer.
-        """
+        """Web arayüzü için metni bellekte MP3 baytlarına çevirir."""
         start = time.perf_counter()
         fallback = FALLBACK_VOICES.get(self.voice, "tr-TR-EmelNeural")
         attempts = [self.voice] * retries + [fallback]
@@ -62,7 +62,6 @@ class TextToSpeech:
                 if idx < len(attempts) - 1:
                     time.sleep(0.4 * (idx + 1))
 
-        # Tüm denemeler başarısız olursa uygulamayı çökertme, yazılı devam et
         elapsed_ms = (time.perf_counter() - start) * 1000
         return b"", elapsed_ms
 
@@ -95,17 +94,17 @@ class TextToSpeech:
         try:
             gen_ms = self.synthesize_to_file(text, temp_path)
 
-            pygame.mixer.music.load(temp_path)
-            pygame.mixer.music.play()
+            self._pygame.mixer.music.load(temp_path)
+            self._pygame.mixer.music.play()
 
-            while pygame.mixer.music.get_busy():
+            while self._pygame.mixer.music.get_busy():
                 time.sleep(0.05)
 
             return gen_ms
         finally:
             try:
-                pygame.mixer.music.stop()
-                pygame.mixer.music.unload()
+                self._pygame.mixer.music.stop()
+                self._pygame.mixer.music.unload()
             except Exception:
                 pass
 
@@ -116,6 +115,6 @@ class TextToSpeech:
                     pass
 
     def close(self) -> None:
-        if self._mixer_ready:
-            pygame.mixer.quit()
+        if self._mixer_ready and self._pygame:
+            self._pygame.mixer.quit()
             self._mixer_ready = False
