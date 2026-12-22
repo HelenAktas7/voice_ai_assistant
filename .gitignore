@@ -1,0 +1,24 @@
+# Ortam değişkenleri (gerçek API anahtarları asla GitHub'a gitmesin)
+.env
+.env.*
+!.env.example
+
+# Python sanal ortamı ve önbellek
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Geçici ses dosyaları
+*.wav
+*.mp3
+
+# Kişisel konuşma kayıtları (istersen yorum satırına alıp GitHub'a koyabilirsin)
+transcripts/
+
+# IDE ve işletim sistemi dosyaları
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

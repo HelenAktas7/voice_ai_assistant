@@ -1,0 +1,20 @@
+{
+  "assistant_name": "Zekai",
+  "language": "tr",
+  "user_profile": {
+    "name": "Helen",
+    "target_role": "AI Engineer",
+    "level": "Junior / Mid",
+    "projects": [
+      "Groq Whisper, LLM ve edge-tts ile sıfırdan gerçek zamanlı sesli yapay zeka asistanı",
+      "Ev fiyatı tahmin projesi (Machine Learning)"
+    ]
+  },
+  "interview_topics": [
+    "LLM mimarileri ve Prompt Engineering",
+    "RAG (Retrieval-Augmented Generation) ve vektör veritabanları",
+    "Gerçek zamanlı AI sistemlerinde gecikme (latency) optimizasyonu",
+    "Python, API tasarımı ve hata yönetimi",
+    "Model değerlendirme (evaluation) ve üretim ortamına alma"
+  ]
+}
